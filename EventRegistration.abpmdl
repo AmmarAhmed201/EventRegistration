@@ -1,0 +1,129 @@
+{
+  "template": "app",
+  "imports": {
+    "Volo.Abp.LeptonXTheme": {
+      "version": "5.0.2",
+      "isInstalled": true,
+      "creationTime": "01/17/2026 18:08:08 +00:00"      
+    },
+    "Volo.Abp.TextTemplateManagement": {
+      "version": "10.0.2",
+      "isInstalled": true,
+      "creationTime": "01/17/2026 18:08:08 +00:00"
+    },
+    "Volo.Abp.LanguageManagement": {
+      "version": "10.0.2",
+      "isInstalled": true,
+      "creationTime": "01/17/2026 18:08:08 +00:00"
+    },
+    "Volo.Abp.OpenIddict.Pro": {
+      "version": "10.0.2",
+      "isInstalled": true,
+      "creationTime": "01/17/2026 18:08:08 +00:00"
+    },
+    "Volo.Abp.Gdpr": {
+      "version": "10.0.2",
+      "isInstalled": true,
+      "creationTime": "01/17/2026 18:08:08 +00:00"
+    },
+    "Volo.Abp.AuditLogging.Pro": {
+      "version": "10.0.2",
+      "isInstalled": true,
+      "creationTime": "01/17/2026 18:08:08 +00:00"
+    },
+    "Volo.Saas": {
+      "version": "10.0.2",
+      "isInstalled": true,
+      "creationTime": "01/17/2026 18:08:08 +00:00"
+    },
+    "Volo.Abp.Identity.Pro": {
+      "version": "10.0.2",
+      "isInstalled": true,
+      "creationTime": "01/17/2026 18:08:08 +00:00"
+    },
+    "Volo.Abp.Account.Pro": {
+      "version": "10.0.2",
+      "isInstalled": true,
+      "creationTime": "01/17/2026 18:08:08 +00:00"
+    },
+    "Volo.Abp.SettingManagement": {
+      "version": "10.0.2",
+      "isInstalled": true,
+      "creationTime": "01/17/2026 18:08:08 +00:00"
+    },
+    "Volo.Abp.PermissionManagement": {
+      "version": "10.0.2",
+      "isInstalled": true,
+      "creationTime": "01/17/2026 18:08:08 +00:00"
+    },
+    "Volo.Abp.FeatureManagement": {
+      "version": "10.0.2",
+      "isInstalled": true,
+      "creationTime": "01/17/2026 18:08:08 +00:00"
+    }
+  },
+  "folders": {
+    "items": {
+      "src": {},
+      "test": {}
+    }
+  },
+  "packages": {
+    "EventRegistration.Application": {
+      "path": "src/EventRegistration.Application/EventRegistration.Application.abppkg",
+      "folder": "src"
+    },
+    "EventRegistration.Application.Tests": {
+      "path": "test/EventRegistration.Application.Tests/EventRegistration.Application.Tests.abppkg",
+      "folder": "test"
+    },
+    "EventRegistration.Domain.Shared": {
+      "path": "src/EventRegistration.Domain.Shared/EventRegistration.Domain.Shared.abppkg",
+      "folder": "src"
+    },
+    "EventRegistration.Application.Contracts": {
+      "path": "src/EventRegistration.Application.Contracts/EventRegistration.Application.Contracts.abppkg",
+      "folder": "src"
+    },
+    "EventRegistration.HttpApi": {
+      "path": "src/EventRegistration.HttpApi/EventRegistration.HttpApi.abppkg",
+      "folder": "src"
+    },
+    "EventRegistration.HttpApi.Client": {
+      "path": "src/EventRegistration.HttpApi.Client/EventRegistration.HttpApi.Client.abppkg",
+      "folder": "src"
+    },
+    "EventRegistration.EntityFrameworkCore.Tests": {
+      "path": "test/EventRegistration.EntityFrameworkCore.Tests/EventRegistration.EntityFrameworkCore.Tests.abppkg",
+      "folder": "test"
+    },
+    "EventRegistration.EntityFrameworkCore": {
+      "path": "src/EventRegistration.EntityFrameworkCore/EventRegistration.EntityFrameworkCore.abppkg",
+      "folder": "src"
+    },
+    "EventRegistration.TestBase": {
+      "path": "test/EventRegistration.TestBase/EventRegistration.TestBase.abppkg",
+      "folder": "test"
+    },
+    "EventRegistration.Domain.Tests": {
+      "path": "test/EventRegistration.Domain.Tests/EventRegistration.Domain.Tests.abppkg",
+      "folder": "test"
+    },
+    "EventRegistration.HttpApi.Client.ConsoleTestApp": {
+      "path": "test/EventRegistration.HttpApi.Client.ConsoleTestApp/EventRegistration.HttpApi.Client.ConsoleTestApp.abppkg",
+      "folder": "test"
+    },
+    "EventRegistration.DbMigrator": {
+      "path": "src/EventRegistration.DbMigrator/EventRegistration.DbMigrator.abppkg",
+      "folder": "src"
+    },
+    "EventRegistration.HttpApi.Host": {
+      "path": "src/EventRegistration.HttpApi.Host/EventRegistration.HttpApi.Host.abppkg",
+      "folder": "src"
+    },
+    "EventRegistration.Domain": {
+      "path": "src/EventRegistration.Domain/EventRegistration.Domain.abppkg",
+      "folder": "src"
+    }
+  }
+}

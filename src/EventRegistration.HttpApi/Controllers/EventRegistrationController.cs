@@ -1,0 +1,14 @@
+﻿using EventRegistration.Localization;
+using Volo.Abp.AspNetCore.Mvc;
+
+namespace EventRegistration.Controllers;
+
+/* Inherit your controllers from this class.
+ */
+public abstract class EventRegistrationController : AbpControllerBase
+{
+    protected EventRegistrationController()
+    {
+        LocalizationResource = typeof(EventRegistrationResource);
+    }
+}

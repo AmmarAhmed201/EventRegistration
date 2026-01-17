@@ -1,0 +1,25 @@
+{
+  "production": true,
+  "application": {
+    "baseUrl":"http://localhost:4200",
+    "name": "EventRegistration",
+    "logoUrl": ""
+  },
+  "oAuthConfig": {
+    "issuer": "https://localhost:44340/",
+    "redirectUri": "http://localhost:4200",
+    "clientId": "EventRegistration_App",
+    "responseType": "code",
+    "scope": "offline_access openid profile email phone EventRegistration"
+  },
+  "apis": {
+    "default": {
+      "url": "https://localhost:44340",
+      "rootNamespace": "EventRegistration"
+    },
+    "AbpAccountPublic": {
+      "url": "https://localhost:44340",
+      "rootNamespace": "AbpAccountPublic"
+    }
+  }
+}

@@ -1,0 +1,266 @@
+<div class="card">
+  <div class="card-header">
+    <div class="row">
+      <div class="col col-md-6">
+        <h5 class="card-title">{{ '::Events' | abpLocalization }}</h5>
+      </div>
+      <div class="text-end col col-md-6">
+        <button
+          *abpPermission="'EventRegistration.Events.Create'"
+          id="create"
+          class="btn btn-primary"
+          type="button"
+          (click)="createEvent()"
+        >
+          <i class="fa fa-plus me-1"></i>
+          <span>{{ '::NewEvent' | abpLocalization }}</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card-body">
+    <ul ngbNav #nav="ngbNav" [(activeId)]="activeTab" (activeIdChange)="onTabChange($event)" class="nav-tabs mb-3">
+      <li [ngbNavItem]="1">
+        <a ngbNavLink>{{ '::AllEvents' | abpLocalization }}</a>
+      </li>
+      <li [ngbNavItem]="2" *abpPermission="'EventRegistration.Events.Create'">
+        <a ngbNavLink>{{ '::MyEvents' | abpLocalization }}</a>
+      </li>
+    </ul>
+
+    <ngx-datatable [rows]="events.items" [count]="events.totalCount" [list]="list" default>
+      <ngx-datatable-column [name]="'::Actions' | abpLocalization" [maxWidth]="180" [sortable]="false">
+        <ng-template let-row="row" ngx-datatable-cell-template>
+          <div ngbDropdown container="body" class="d-inline-block">
+            <button class="btn btn-primary btn-sm dropdown-toggle" ngbDropdownToggle>
+              <i class="fa fa-cog me-1"></i>{{ '::Actions' | abpLocalization }}
+            </button>
+            <div ngbDropdownMenu>
+              @if (canRegisterToEvent(row)) {
+                <button ngbDropdownItem (click)="register(row)">
+                  <i class="fa fa-user-plus me-1"></i>{{ '::Register' | abpLocalization }}
+                </button>
+              }
+              @if (canCancelEventRegistration(row)) {
+                <button ngbDropdownItem (click)="cancelRegistration(row)">
+                  <i class="fa fa-user-minus me-1"></i>{{ '::CancelRegistration' | abpLocalization }}
+                </button>
+              }
+              @if (canViewRegistrations && row.organizerId) {
+                <button ngbDropdownItem (click)="viewRegistrations(row)">
+                  <i class="fa fa-users me-1"></i>{{ '::ViewRegistrations' | abpLocalization }}
+                </button>
+              }
+              @if (canEdit) {
+                <button ngbDropdownItem (click)="editEvent(row)">
+                  <i class="fa fa-edit me-1"></i>{{ '::Edit' | abpLocalization }}
+                </button>
+              }
+              @if (canDelete) {
+                <button ngbDropdownItem (click)="deleteEvent(row)">
+                  <i class="fa fa-trash me-1"></i>{{ '::Delete' | abpLocalization }}
+                </button>
+              }
+            </div>
+          </div>
+        </ng-template>
+      </ngx-datatable-column>
+
+      <ngx-datatable-column [name]="'::EventNameEn' | abpLocalization" prop="nameEn">
+        <ng-template let-row="row" ngx-datatable-cell-template>
+          <div>
+            <strong>{{ row.nameEn }}</strong>
+            @if (row.isRegistered) {
+              <span class="badge bg-success ms-2">{{ '::Register' | abpLocalization }}</span>
+            }
+          </div>
+          <small class="text-muted">{{ row.nameAr }}</small>
+        </ng-template>
+      </ngx-datatable-column>
+
+      <ngx-datatable-column [name]="'::IsOnline' | abpLocalization" prop="isOnline" [maxWidth]="120">
+        <ng-template let-row="row" ngx-datatable-cell-template>
+          @if (row.isOnline) {
+            <span class="badge bg-info">{{ '::Online' | abpLocalization }}</span>
+          } @else {
+            <span class="badge bg-secondary">{{ '::InPerson' | abpLocalization }}</span>
+          }
+        </ng-template>
+      </ngx-datatable-column>
+
+      <ngx-datatable-column [name]="'::StartDate' | abpLocalization" prop="startDate">
+        <ng-template let-row="row" ngx-datatable-cell-template>
+          {{ row.startDate | date:'medium' }}
+        </ng-template>
+      </ngx-datatable-column>
+
+      <ngx-datatable-column [name]="'::EndDate' | abpLocalization" prop="endDate">
+        <ng-template let-row="row" ngx-datatable-cell-template>
+          {{ row.endDate | date:'medium' }}
+        </ng-template>
+      </ngx-datatable-column>
+
+      <ngx-datatable-column [name]="'::Capacity' | abpLocalization" prop="capacity" [maxWidth]="120">
+        <ng-template let-row="row" ngx-datatable-cell-template>
+          @if (row.isOnline) {
+            <span class="text-muted">∞</span>
+          } @else {
+            {{ row.currentRegistrationCount }} / {{ row.capacity }}
+          }
+        </ng-template>
+      </ngx-datatable-column>
+
+      <ngx-datatable-column [name]="'::IsActive' | abpLocalization" prop="isActive" [maxWidth]="100">
+        <ng-template let-row="row" ngx-datatable-cell-template>
+          @if (row.isActive) {
+            <span class="badge bg-success">{{ '::Active' | abpLocalization }}</span>
+          } @else {
+            <span class="badge bg-danger">{{ '::Inactive' | abpLocalization }}</span>
+          }
+        </ng-template>
+      </ngx-datatable-column>
+
+      <ngx-datatable-column [name]="'::Organizer' | abpLocalization" prop="organizerName">
+        <ng-template let-row="row" ngx-datatable-cell-template>
+          {{ row.organizerName }}
+        </ng-template>
+      </ngx-datatable-column>
+    </ngx-datatable>
+  </div>
+</div>
+
+<!-- Event Form Modal -->
+<abp-modal [(visible)]="isModalOpen">
+  <ng-template #abpHeader>
+    <h3>{{ (selectedEvent.id ? '::EditEvent' : '::NewEvent') | abpLocalization }}</h3>
+  </ng-template>
+
+  <ng-template #abpBody>
+    <form [formGroup]="form" (ngSubmit)="save()">
+      <div class="row">
+        <div class="col-md-6 mb-3">
+          <label for="nameEn">{{ '::EventNameEn' | abpLocalization }}</label><span class="text-danger"> *</span>
+          <input type="text" id="nameEn" class="form-control" formControlName="nameEn" autofocus />
+        </div>
+        <div class="col-md-6 mb-3">
+          <label for="nameAr">{{ '::EventNameAr' | abpLocalization }}</label><span class="text-danger"> *</span>
+          <input type="text" id="nameAr" class="form-control" formControlName="nameAr" dir="rtl" />
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <div class="form-check">
+          <input type="checkbox" id="isOnline" class="form-check-input" formControlName="isOnline" />
+          <label for="isOnline" class="form-check-label">{{ '::IsOnline' | abpLocalization }}</label>
+        </div>
+      </div>
+
+      @if (form.get('isOnline')?.value) {
+        <div class="mb-3">
+          <label for="link">{{ '::Link' | abpLocalization }}</label><span class="text-danger"> *</span>
+          <input type="url" id="link" class="form-control" formControlName="link" placeholder="https://" />
+        </div>
+      } @else {
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label for="location">{{ '::Location' | abpLocalization }}</label><span class="text-danger"> *</span>
+            <input type="text" id="location" class="form-control" formControlName="location" />
+          </div>
+          <div class="col-md-6 mb-3">
+            <label for="capacity">{{ '::Capacity' | abpLocalization }}</label><span class="text-danger"> *</span>
+            <input type="number" id="capacity" class="form-control" formControlName="capacity" min="1" />
+          </div>
+        </div>
+      }
+
+      <div class="row">
+        <div class="col-md-6 mb-3">
+          <label>{{ '::StartDate' | abpLocalization }}</label><span class="text-danger"> *</span>
+          <div class="input-group">
+            <input class="form-control" formControlName="startDate" ngbDatepicker #startPicker="ngbDatepicker" />
+            <button class="btn btn-outline-secondary" type="button" (click)="startPicker.toggle()">
+              <i class="fa fa-calendar"></i>
+            </button>
+          </div>
+        </div>
+        <div class="col-md-6 mb-3">
+          <label>{{ '::StartDate' | abpLocalization }} (Time)</label><span class="text-danger"> *</span>
+          <input type="time" class="form-control" formControlName="startTime" />
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-6 mb-3">
+          <label>{{ '::EndDate' | abpLocalization }}</label><span class="text-danger"> *</span>
+          <div class="input-group">
+            <input class="form-control" formControlName="endDate" ngbDatepicker #endPicker="ngbDatepicker" />
+            <button class="btn btn-outline-secondary" type="button" (click)="endPicker.toggle()">
+              <i class="fa fa-calendar"></i>
+            </button>
+          </div>
+        </div>
+        <div class="col-md-6 mb-3">
+          <label>{{ '::EndDate' | abpLocalization }} (Time)</label><span class="text-danger"> *</span>
+          <input type="time" class="form-control" formControlName="endTime" />
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <div class="form-check">
+          <input type="checkbox" id="isActive" class="form-check-input" formControlName="isActive" />
+          <label for="isActive" class="form-check-label">{{ '::IsActive' | abpLocalization }}</label>
+        </div>
+      </div>
+    </form>
+  </ng-template>
+
+  <ng-template #abpFooter>
+    <button type="button" class="btn btn-secondary" abpClose>
+      {{ '::Cancel' | abpLocalization }}
+    </button>
+    <button class="btn btn-primary" (click)="save()" [disabled]="form?.invalid">
+      <i class="fa fa-check me-1"></i>{{ '::Save' | abpLocalization }}
+    </button>
+  </ng-template>
+</abp-modal>
+
+<!-- Registrations Modal -->
+<abp-modal [(visible)]="isRegistrationsModalOpen" size="lg">
+  <ng-template #abpHeader>
+    <h3>{{ '::Registrations' | abpLocalization }} - {{ selectedEvent.nameEn }}</h3>
+  </ng-template>
+
+  <ng-template #abpBody>
+    <table class="table table-striped">
+      <thead>
+        <tr>
+          <th>{{ '::RegisteredUser' | abpLocalization }}</th>
+          <th>{{ '::RegistrationDate' | abpLocalization }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (reg of registrations.items; track reg.id) {
+          <tr>
+            <td>
+              <div>{{ reg.userName }}</div>
+              <small class="text-muted">{{ reg.userEmail }}</small>
+            </td>
+            <td>{{ reg.creationTime | date:'medium' }}</td>
+          </tr>
+        }
+        @if (registrations.items.length === 0) {
+          <tr>
+            <td colspan="2" class="text-center text-muted">No registrations yet</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </ng-template>
+
+  <ng-template #abpFooter>
+    <button type="button" class="btn btn-secondary" abpClose>
+      {{ '::Close' | abpLocalization }}
+    </button>
+  </ng-template>
+</abp-modal>

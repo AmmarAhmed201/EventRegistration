@@ -1,0 +1,31 @@
+<div class="card">
+  <div class="card-header">
+    <h5 class="card-title">{{ '::Menu:MyRegistrations' | abpLocalization }}</h5>
+  </div>
+  <div class="card-body">
+    <ngx-datatable [rows]="registrations.items" [count]="registrations.totalCount" [list]="list" default>
+      <ngx-datatable-column [name]="'::Event' | abpLocalization" prop="eventNameEn">
+        <ng-template let-row="row" ngx-datatable-cell-template>
+          <div>
+            <strong>{{ row.eventNameEn }}</strong>
+          </div>
+          <small class="text-muted">{{ row.eventNameAr }}</small>
+        </ng-template>
+      </ngx-datatable-column>
+
+      <ngx-datatable-column [name]="'::RegistrationDate' | abpLocalization" prop="creationTime">
+        <ng-template let-row="row" ngx-datatable-cell-template>
+          {{ row.creationTime | date:'medium' }}
+        </ng-template>
+      </ngx-datatable-column>
+
+      <ngx-datatable-column [name]="'::Actions' | abpLocalization" [maxWidth]="150" [sortable]="false">
+        <ng-template let-row="row" ngx-datatable-cell-template>
+          <button class="btn btn-sm btn-outline-danger" (click)="cancelRegistration(row)">
+            <i class="fa fa-times me-1"></i>{{ '::CancelRegistration' | abpLocalization }}
+          </button>
+        </ng-template>
+      </ngx-datatable-column>
+    </ngx-datatable>
+  </div>
+</div>

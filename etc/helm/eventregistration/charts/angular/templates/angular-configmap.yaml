@@ -1,0 +1,30 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Release.Name }}-{{ .Chart.Name }}-configmap
+data:
+  dynamic-env.json: |-
+    {
+        "production": "true",
+        "application": {
+            "baseUrl": "{{ include "eventregistration.hosts.angular" . }}",
+            "name": "EventRegistration",
+            "logoUrl": ""
+        },
+        "oAuthConfig": {
+            "issuer": "{{ include "eventregistration.hosts.httpapi" . }}",
+            "redirectUri": "{{ include "eventregistration.hosts.angular" . }}",
+            "requireHttps": "false",
+            "clientId": "EventRegistration_App",
+            "responseType": "code",
+            "scope": "offline_access EventRegistration",
+            "strictDiscoveryDocumentValidation": false,
+            "skipIssuerCheck": true
+        },
+        "apis": {
+            "default": {
+                "url": "{{ include "eventregistration.hosts.httpapi" . }}",
+                "rootNamespace": "EventRegistration"
+            }
+        }
+    }

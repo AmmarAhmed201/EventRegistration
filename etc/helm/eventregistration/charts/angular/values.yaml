@@ -1,0 +1,4 @@
+image:
+  repository: "eventregistration/angular"
+  tag: "latest"
+  pullPolicy: IfNotPresent

@@ -1,0 +1,23 @@
+<Solution>
+    <Configurations>
+        <Platform Name="Any CPU" />
+    </Configurations>
+    <Folder Name="/src/">
+        <Project Path="src/EventRegistration.Domain/EventRegistration.Domain.csproj" />
+        <Project Path="src/EventRegistration.Application/EventRegistration.Application.csproj" />
+        <Project Path="src/EventRegistration.EntityFrameworkCore/EventRegistration.EntityFrameworkCore.csproj" />
+        <Project Path="src/EventRegistration.Domain.Shared/EventRegistration.Domain.Shared.csproj" />
+        <Project Path="src/EventRegistration.Application.Contracts/EventRegistration.Application.Contracts.csproj" />
+        <Project Path="src/EventRegistration.HttpApi/EventRegistration.HttpApi.csproj" />
+        <Project Path="src/EventRegistration.HttpApi.Client/EventRegistration.HttpApi.Client.csproj" />
+        <Project Path="src/EventRegistration.DbMigrator/EventRegistration.DbMigrator.csproj" />
+        <Project Path="src/EventRegistration.HttpApi.Host/EventRegistration.HttpApi.Host.csproj" />
+    </Folder>
+    <Folder Name="/test/">
+        <Project Path="test/EventRegistration.Application.Tests/EventRegistration.Application.Tests.csproj" />
+        <Project Path="test/EventRegistration.EntityFrameworkCore.Tests/EventRegistration.EntityFrameworkCore.Tests.csproj" />
+        <Project Path="test/EventRegistration.TestBase/EventRegistration.TestBase.csproj" />
+        <Project Path="test/EventRegistration.Domain.Tests/EventRegistration.Domain.Tests.csproj" />
+        <Project Path="test/EventRegistration.HttpApi.Client.ConsoleTestApp/EventRegistration.HttpApi.Client.ConsoleTestApp.csproj" />
+    </Folder>
+</Solution>
